@@ -48,7 +48,7 @@ paper_id = get_tiku_id_from_config()
 
 if paper_id:
     data = f"""{{"paperid":"{paper_id}"}}"""
-    res = requests.post(url, headers=headers, data=data)
+    res = requests.post(url, headers=headers, data=data.encode('utf-8'))
     
     config_dir = os.path.join(os.path.dirname(__file__), '..', 'config')
     os.makedirs(config_dir, exist_ok=True)

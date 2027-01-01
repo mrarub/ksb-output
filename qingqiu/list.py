@@ -22,5 +22,5 @@ headers = base_headers.copy()
 
 data = """{"size":"20","page":"1"}"""
 
-res = requests.post(url, headers=headers, data=data)
+res = requests.post(url, headers=headers, data=data.encode('utf-8'))
 print(res.text)
